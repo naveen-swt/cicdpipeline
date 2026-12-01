@@ -14,6 +14,10 @@ jobs:
   django-check:
     runs-on: ubuntu-latest
 
+    env:
+      DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+      DJANGO_DEBUG: "False"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,6 +31,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      
+      - name: Verify Django configuration
+        run: |
+          python manage.py shell -c "from django.conf import settings; print('DEBUG:', settings.DEBUG); print('SECRET_KEY configured:', bool(settings.SECRET_KEY))"
 
       - name: Run Django system checks
         run: |
