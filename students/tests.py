@@ -1,5 +1,5 @@
 from django.test import TestCase
-from .utils import calculate_percentage
+from .utils import calculate_percentage, get_student_display_name
 
 
 class StudentPercentageTests(TestCase):
@@ -15,3 +15,10 @@ class StudentPercentageTests(TestCase):
     def test_calculate_percentage_with_invalid_total(self):
         with self.assertRaises(ValueError):
             calculate_percentage(80, 0)
+
+
+class StudentNameTests(TestCase):
+
+    def test_student_display_name(self):
+        result = get_student_display_name("John", "Doe")
+        self.assertEqual(result, "John Doe")
