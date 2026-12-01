@@ -42,6 +42,13 @@ jobs:
         run: |
           python manage.py check
       
-      - name: Run Django tests
+      - name: Run tests with coverage
         run: |
-          pytest --cov=students --cov-report=term-missing
+          pytest --cov=students --cov-report=term-missing --cov-report=html
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: django-coverage-report
+          path: htmlcov/
