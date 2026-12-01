@@ -32,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       
-            - name: Verify Django configuration
+      - name: Verify Django configuration
         run: |
           python manage.py shell -c "from django.conf import settings; print('DEBUG:', settings.DEBUG); print('SECRET_KEY configured:', bool(settings.SECRET_KEY))"
 
